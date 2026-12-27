@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Homoora Pulse</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#07060f"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sora@5/800.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/700.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"></head><body>
+<div id="boot"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div><h2 aria-label="Homoora Pulse"></h2></div><canvas id="space"></canvas><div class="bg"></div>
+<header><div class="logo"><i></i>HOMOORA <b>PULSE</b></div><div class="sp"></div>
+<button id="theme" class="ic" aria-label="Toggle theme">◐</button><button id="gear" class="ic" aria-label="Settings">⚙</button></header>
+<main>
+<section class="panel hero"><div><div class="eyebrow" id="today"></div><h1 id="headline">Ready for the first sync</h1><p id="sub"></p></div>
+<label class="drop" id="drop"><input type="file" id="inv" accept=".csv"><span class="ring"></span><strong id="upTitle">UPLOAD TODAY'S CSV</strong><small id="upSub">Tap or drop the Wukusy inventory export</small></label></section>
+<div id="demoBar" class="demo" hidden>DEMO MODE · sample data, nothing is saved <button id="exitDemo">Exit demo</button></div>
+<section class="panel flow" aria-label="How it works"><div><b>📤</b>Upload CSV</div><i></i><div><b>💾</b>Save the day</div><i></i><div><b>🔍</b>Compare stock</div><i></i><div><b>🎯</b>Score products</div><i></i><div><b>🚀</b>Decide</div></section>
+<section id="empty" class="panel center"><h2>Upload once to see your stock</h2><p>Stock appears right away. Sales, movers and decisions start from the second day.</p><button id="demoBtn" class="pri">Preview with demo data</button></section>
+<div id="dash" hidden>
+<div class="chips" id="range"><button data-r="1">Latest day</button><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button><button data-r="0">All time</button></div>
+<section class="kpis" id="kpis"></section>
+<section class="two"><div class="panel"><h3 id="trendT">Estimated units sold per day</h3><div id="trend"></div></div>
+<div class="panel"><h3 id="topT">Top 10 movers</h3><div id="top"></div></div></section>
+<div id="health" hidden></div>
+<section class="pies"><div class="panel"><h3 id="shareT">Sales share by product</h3><div id="pieShare"></div></div><div class="panel"><h3>Stock health</h3><div id="piePH"></div></div><div class="panel"><h3 id="bandT">Sales by price band</h3><div id="pieBand"></div></div></section>
+<section class="panel"><h3>Opportunity map</h3><p>Each dot is a product. Top right means fast selling with plenty of stock. Tap a dot for details.</p><div id="map"></div></section>
+<section class="panel"><h3>Daily log</h3><div class="wrap log"><table><thead><tr><th class="l">Date</th><th>Products</th><th>Units in stock</th><th>Sold</th><th>Restocked</th><th>Sold out</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<h2 class="sec" id="boardT">Decision board <small>based on the last 7 days</small></h2>
+<section class="board" id="board"></section>
+<section class="panel"><h3>Catalog radar</h3>
+<div class="tools"><input id="q" placeholder="Search SKU or product"><select id="view"></select><button id="exp">Export CSV</button></div>
+<div class="wrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+<div class="pager"><button id="prev">‹ Prev</button><span id="pg"></span><button id="next">Next ›</button></div></section>
+<p class="note">Sales are estimated from stock drops. Restocks can hide sales; damage, bulk transfers or supplier corrections can look like sales. Opportunity score = 45% speed, 25% consistency, 15% momentum, 15% stock cover.</p>
+</div></main>
+<dialog id="settings"><h3>Settings</h3>
+<label class="btn">Add products CSV (images and prices)<input type="file" id="prod" accept=".csv"></label>
+<label>Upload for a past date <input type="date" id="past"></label><small>Leave empty for today. Pick the date first, then upload.</small>
+<button id="bk">Download backup</button><label class="btn">Restore backup<input type="file" id="rs" accept=".json"></label>
+<button id="del">Delete latest day</button><form method="dialog"><button class="pri">Close</button></form></dialog>
+<dialog id="detail"></dialog><div id="toast"></div><div id="tip"></div>
+<script src="app.js"></script><script src="fx.js"></script></body></html>
